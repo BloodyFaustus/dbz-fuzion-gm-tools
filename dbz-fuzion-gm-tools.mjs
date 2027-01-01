@@ -274,8 +274,9 @@ class DBZFGmToolsPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     };
   }
 
-  async _onRender(context, options) {
-    await super._onRender(context, options);
+  // The window element outlives re-renders, so binding on every render stacked up handlers.
+  async _onFirstRender(context, options) {
+    await super._onFirstRender(context, options);
     this.element.addEventListener("click", this.#onClick.bind(this));
     this.element.addEventListener("submit", this.#onSubmit.bind(this));
   }
